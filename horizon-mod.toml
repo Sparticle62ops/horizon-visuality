@@ -1,0 +1,19 @@
+id = "visuality"
+name = "visuality"
+version = "1.0.0"
+description = "Rust port of [Visuality](https://github.com/PinkGoosik/visuality) by PinkGoosik,\nMIT, read upstream at commit fd8e592. Upstream is 27 Java files / 1,277 lines.\n\n## Scope ported (logic core, 1:1)\n\n- config/VisualityConfig: all defaults verbatim (hit particle, shiny armor and\n  shiny block entry lists, water-circles density 10 / radius 16, slime color\n  8978297) plus WaterCirclesConfigOption.\n- registries: HitParticleRegistry entry parsing ("entity/particle"), shiny\n  armor/block lists with # tag entries and isShiny matching.\n- CirclesOnWaterEvent.onTick: shown() gate order (config, paused, particle\n  status, player, underwater, overworld, raining, biome), density roll\n  nextInt(density) + density/2, radius-offset scan, heightmap + water-below /\n  air-above / fluid-amount-8 spawn condition, WATER_CIRCLE at +0.05.\n- LivingEntityMixin: hurtClient hit particles (attacker attribute-modifier\n  ATTACK_DAMAGE count = (int)(amount*0.5), default nextInt(3), 10-tick delay,\n  chicken cold/warm variant feathers), spawnHitParticles height formula and\n  capped loop, tick sparkles (slot heights 0.25/0.65/1.1/1.65-while-sneaking\n  else 1.85, chance nextInt(20 - 2*count) == 0, self-player first-person gate,\n  baby zombie skip).\n- EntityMixin sprint soul puffs (1 in 5 over wither-summon base blocks),\n  BlockMixin randomDisplayTick (soul above wither bases nextFloat > 0.995,\n  shiny-block sparkles nextFloat > 0.8 with the axis fixed-offset math\n  0.5 + 0.5625*step).\n\n## Status\n\nNothing shows in game yet: particle rendering waits on a Horizon client\nparticle surface, so no hook draws the ported particles; the logic core is\ncarried 1:1 and tested.\n\nPinned to Horizon f00125f61f794aaa3d4e950d301f353b35b6ee3d and horizon-mixins e59da9094f0c2fdda6c627fe9eff22dec6a906f0.\n\nLicence: MIT. Source: https://github.com/Sparticle62ops/horizon-visuality\n"
+authors = ["PinkGoosik", "sparticle"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "f00125f61f794aaa3d4e950d301f353b35b6ee3d"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.module]]
+id = "runtime"
+file = "crates/horizon-client/src/game.rs"
+name = "visuality"
+source = "src/runtime.rs"
